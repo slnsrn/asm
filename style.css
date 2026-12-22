@@ -11,6 +11,7 @@ a{color:var(--brand)}
 header,section,footer{width:min(1140px,100% - 32px);margin-inline:auto}
 header{position:sticky;top:8px;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:12px 20px;margin-top:8px;background:#fffffff0;border-radius:18px}
 .brand{font-weight:800;text-decoration:none}.brand span{display:block;font:400 .8rem Figtree,sans-serif;color:var(--ink)}
+.menu{font:600 1rem Figtree,system-ui,sans-serif;padding:10px 18px;border:2px solid var(--brand);border-radius:99px;background:none;color:var(--brand);cursor:pointer}.menu[hidden],.menu{display:none}
 nav{display:flex;gap:18px;overflow-x:auto;max-width:100%}nav a{color:var(--ink);text-decoration:none;white-space:nowrap}
 section{padding-block:56px}
 .hero{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
@@ -33,7 +34,11 @@ details{border-top:2px solid var(--ink);padding:16px 0}summary{cursor:pointer;fo
 iframe{width:100%;min-height:320px;border:0;border-radius:24px}
 footer{padding-block:28px;border-top:1px solid #cdd6d9}
 @media(max-width:800px){
-  header{position:static}
+  .js-menu .menu{display:block}
+  .js-menu .brand{flex:1;min-width:0}
+  .js-menu nav{display:none;flex-direction:column;gap:0;width:100%;max-height:calc(100dvh - 110px);overflow-y:auto}
+  .js-menu nav.open{display:flex}
+  .js-menu nav a{padding:12px 0;border-top:1px solid #cdd6d9}
   .hero,.hours,.list,.contact{grid-template-columns:1fr}
   .gallery{grid-template-columns:1fr 1fr}
   section{padding-block:36px}.hours{padding:28px}
